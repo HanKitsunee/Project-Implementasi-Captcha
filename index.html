@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Go</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+
+<body class="landing">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="beranda">
+
+        <!-- Navbar -->
+        <header class="lp-nav">
+            <a href="index.html" class="lp-logo">Travel Go</a>
+
+            <!-- hamburger (tanpa JavaScript, pakai checkbox) -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-btn kaca" aria-label="Buka menu"><span></span></label>
+
+            <nav class="lp-menu" aria-label="Menu utama">
+                <a href="#beranda">Beranda</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#destinasi">Destinasi</a>
+                <a href="#tur">Video tur</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+
+            <div class="lp-aksi">
+                <label class="lp-cari kaca">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M21 21l-4.3-4.3" />
+                    </svg>
+                    <input type="search" placeholder="Cari destinasi" aria-label="Cari destinasi">
+                </label>
+                <div class="lp-auth" id="auth-status" aria-live="polite">
+                    <a href="login.html" class="lp-btn-masuk">Login</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Kolom kiri: judul, tentang, tombol, sosmed -->
+        <div class="hero-kiri">
+            <div>
+                <p class="hero-label">Travel Go</p>
+                <h1 class="hero-judul">TOKYO<span class="hero-jp">東京</span></h1>
+            </div>
+
+            <div>
+                <div class="tentang" id="tentang">
+                    <h2>Tentang kota ini</h2>
+                    <p>Tokyo adalah ibu kota Jepang dan salah satu kota terbesar di dunia. Gedung pencakar langit, kuil
+                        tua, dan gang-gang kecil penuh kedai berdiri berdampingan. Voyger bantu kamu menyusun rute,
+                        mencari penginapan, dan menjelajah tiap distriknya tanpa ribet.</p>
+                    <div class="tombol-baris">
+                        <a href="login.html" class="btn-cta">Mulai jelajah</a>
+                        <a href="#destinasi" class="btn-ghost">Lihat destinasi</a>
+                    </div>
+                </div>
+
+                <div class="sosmed" style="margin-top:28px">
+                    <a href="#" class="kaca" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="#" class="kaca" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="kaca" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                        </svg>
+                    </a>
+                    <small>Travel Go</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolom kanan: destinasi populer + video -->
+        <aside class="hero-kanan">
+            <h2>Destinasi populer</h2>
+            <ul class="top-list">
+                <li><strong>Shibuya Crossing</strong><small>Shibuya, persimpangan pejalan kaki tersibuk</small></li>
+                <li><strong>Senso-ji</strong><small>Asakusa, kuil tertua di Tokyo</small></li>
+                <li><strong>Tokyo Skytree</strong><small>Sumida, menara setinggi 634 meter</small></li>
+                <li><strong>Meiji Jingu</strong><small>Shibuya, kuil di tengah hutan kota</small></li>
+                <li><strong>Akihabara</strong><small>Chiyoda, pusat anime dan elektronik</small></li>
+            </ul>
+
+            <h2 id="tur">Video tur</h2>
+            <a href="https://www.youtube.com/results?search_query=tokyo+travel+guide" class="video-card" target="_blank"
+                rel="noopener" aria-label="Tonton video tur Tokyo">
+                <span class="play">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                    </svg>
+                </span>
+            </a>
+        </aside>
+    </section>
+
+    <!-- ================= DESTINASI ================= -->
+    <section class="lp-section" id="destinasi">
+        <div class="lp-section-head">
+            <h2>Mungkin kamu suka</h2>
+            <nav class="tabs" aria-label="Kategori destinasi">
+                <a href="#destinasi" class="aktif">Semua</a>
+                <a href="#destinasi">Budaya</a>
+                <a href="#destinasi">Kuliner</a>
+                <a href="#destinasi">Belanja</a>
+                <a href="#destinasi">Pemandangan</a>
+            </nav>
+        </div>
+
+        <div class="dest-grid">
+            <article class="dest-card dc-shibuya">
+                <span class="chip kaca">Perkotaan</span>
+                <div class="dest-isi">
+                    <div>
+                        <h3>Shibuya Crossing</h3>
+                        <p>Ribuan orang menyeberang bersamaan saat lampu berubah hijau.</p>
+                    </div>
+                    <a href="#" class="btn-bulat" aria-label="Lihat Shibuya Crossing">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+            <article class="dest-card dc-asakusa">
+                <span class="chip kaca">Budaya</span>
+                <div class="dest-isi">
+                    <div>
+                        <h3>Senso-ji</h3>
+                        <p>Gerbang Kaminarimon dan jalan Nakamise yang penuh jajanan.</p>
+                    </div>
+                    <a href="#" class="btn-bulat" aria-label="Lihat Senso-ji">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+            <article class="dest-card dc-skytree">
+                <span class="chip kaca">Pemandangan</span>
+                <div class="dest-isi">
+                    <div>
+                        <h3>Tokyo Skytree</h3>
+                        <p>Dek observasi dengan pemandangan seluruh kota sampai Gunung Fuji.</p>
+                    </div>
+                    <a href="#" class="btn-bulat" aria-label="Lihat Tokyo Skytree">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+            <article class="dest-card dc-akiba">
+                <span class="chip kaca">Belanja</span>
+                <div class="dest-isi">
+                    <div>
+                        <h3>Akihabara</h3>
+                        <p>Toko anime, game retro, dan lampu neon yang menyala sampai malam.</p>
+                    </div>
+                    <a href="#" class="btn-bulat" aria-label="Lihat Akihabara">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="lp-footer" id="kontak">
+        <span>©Travel Go</span>
+        <nav aria-label="Tautan footer">
+            <a href="#beranda">Beranda</a>
+            <a href="#destinasi">Destinasi</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </footer>
+    <script src="script/home.js"></script>
+</body>
+
+</html>

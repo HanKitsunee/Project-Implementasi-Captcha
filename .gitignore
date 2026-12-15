@@ -1,0 +1,25 @@
+# ===== Konfigurasi lokal =====
+config.php
+config.local.php
+.env
+.env.*
+!.env.example
+
+# ===== Kunci privat dan sertifikat lokal =====
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ===== Data hasil pengujian responden =====
+data/*.csv
+data/*.log
+
+# ===== File editor / sistem =====
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# ===== Arsip =====
+*.zip

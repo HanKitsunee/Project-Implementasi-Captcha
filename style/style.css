@@ -1,0 +1,1114 @@
+/* #########################################################
+   BAGIAN A  —  HALAMAN LOGIN  (login.html)
+   Isi: reset + variabel warna (dipakai kedua halaman),
+        background, kartu kaca, form, captcha, responsive
+   ######################################################### */
+
+/* =========================================================
+   1. RESET & VARIABEL WARNA
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --teks: #0b2f3a;
+    /* teks utama (biru tua kehijauan) */
+    --teks-pudar: rgba(11, 47, 58, .65);
+    --brand: #1d5a63;
+    --aksen: #2f6f6a;
+    /* warna tombol */
+    --aksen-gelap: #1f5551;
+    --kaca: rgba(142, 196, 214, .38);
+    /* warna dasar kaca (liquid glass) */
+    --kaca-terang: rgba(255, 255, 255, .45);
+    --garis-kaca: rgba(255, 255, 255, .6);
+    --field: rgba(255, 255, 255, .88);
+    --error: #b3261e;
+    --sukses: #1d6b3a;
+}
+
+/* =========================================================
+   2. BACKGROUND HALAMAN (foto di-blur seperti sample)
+   ========================================================= */
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--teks);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* lapisan foto yang di-blur + digelapkan sedikit */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20px;
+    /* lebih besar biar tepi blur nggak bolong */
+    background:
+        linear-gradient(rgba(10, 40, 30, .25), rgba(10, 40, 30, .35)),
+        url("../asset/img/background-login.jpg") center / cover no-repeat;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+/* teks khusus screen reader */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* =========================================================
+   3. KARTU UTAMA (liquid glass)
+   ========================================================= */
+.card {
+    width: min(1000px, 100%);
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 38px;
+
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .12) 45%, rgba(142, 196, 214, .30) 100%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid var(--garis-kaca);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, .35),
+        inset 0 1px 0 rgba(255, 255, 255, .75),
+        /* kilau atas */
+        inset 0 -1px 0 rgba(255, 255, 255, .25);
+    /* kilau bawah */
+}
+
+/* =========================================================
+   4. PANEL KIRI (FORM)
+   ========================================================= */
+.panel-form {
+    padding: 34px 38px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.brand a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: .2px;
+    color: var(--brand);
+    text-transform: lowercase;
+}
+
+.judul {
+    font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+    line-height: 1.2;
+    font-weight: 700;
+    margin: 14px 0 28px;
+}
+
+form {
+    width: 100%;
+    max-width: 320px;
+}
+
+.field {
+    position: relative;
+    margin-bottom: 14px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 999px;
+    background: var(--field);
+    font: 500 .88rem 'Poppins', sans-serif;
+    color: var(--teks);
+    outline: none;
+    transition: box-shadow .2s, border-color .2s;
+}
+
+input::placeholder {
+    color: rgba(11, 47, 58, .5);
+}
+
+input:focus {
+    border-color: #fff;
+    box-shadow: 0 0 0 4px rgba(47, 111, 106, .28);
+}
+
+.field input[type="password"],
+.field input#password {
+    padding-right: 50px;
+}
+
+/* tombol mata (lihat password) */
+.toggle-pass {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: var(--teks-pudar);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.toggle-pass:hover {
+    color: var(--teks);
+}
+
+.toggle-pass:focus-visible,
+.refresh:focus-visible,
+.btn-login:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, .9);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   5. CAPTCHA
+   ========================================================= */
+.captcha {
+    /* widget CAPTCHA lebarnya sekitar 300px, jadi kotak kaca & padding dihilangkan */
+    margin: 4px 0 16px;
+    display: flex;
+    justify-content: center;
+}
+
+/* layar sempit: kecilkan widget supaya tidak terpotong */
+@media (max-width: 360px) {
+    .g-recaptcha,
+    .cf-turnstile {
+        transform: scale(.88);
+        transform-origin: center top;
+    }
+}
+
+.captcha-gambar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* kotak kode captcha (statis, tampilan saja) */
+.captcha-kode {
+    flex: 1;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 14px;
+    background:
+        repeating-linear-gradient(115deg, transparent 0 9px, rgba(29, 90, 99, .12) 9px 10px),
+        rgba(255, 255, 255, .75);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--brand);
+    user-select: none;
+}
+
+.captcha-kode span:nth-child(1) {
+    transform: rotate(-8deg) translateY(1px);
+}
+
+.captcha-kode span:nth-child(2) {
+    transform: rotate(6deg) translateY(-2px);
+    color: var(--teks);
+}
+
+.captcha-kode span:nth-child(3) {
+    transform: rotate(-4deg) translateY(2px);
+}
+
+.captcha-kode span:nth-child(4) {
+    transform: rotate(9deg) translateY(-1px);
+    color: var(--aksen);
+}
+
+.captcha-kode span:nth-child(5) {
+    transform: rotate(-6deg) translateY(1px);
+    color: var(--teks);
+}
+
+.refresh {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--field);
+    color: var(--brand);
+    cursor: pointer;
+    transition: transform .4s;
+}
+
+.refresh:hover {
+    transform: rotate(180deg);
+}
+
+.captcha input {
+    height: 44px;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.captcha input::placeholder {
+    letter-spacing: 0;
+}
+
+/* =========================================================
+   6. TOMBOL LOGIN & STATUS
+   ========================================================= */
+.btn-login {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--aksen) 0%, var(--aksen-gelap) 100%);
+    color: #fff;
+    font: 600 .95rem 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(31, 85, 81, .35), inset 0 1px 0 rgba(255, 255, 255, .25);
+    transition: transform .15s, box-shadow .15s, filter .15s;
+}
+
+.btn-login:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.btn-login:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+#status {
+    min-height: 1.3em;
+    margin-top: 12px;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+#status.error {
+    color: var(--error);
+}
+
+#status.sukses {
+    color: var(--sukses);
+}
+
+/* =========================================================
+   7. PANEL KANAN (GAMBAR + LABEL)
+   ========================================================= */
+.panel-gambar {
+    position: relative;
+    min-height: 520px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: url("../asset/img/background-login.jpg") right / cover no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35);
+}
+
+/* =========================================================
+   8. RESPONSIVE
+   ========================================================= */
+/* tablet: kartu jadi satu kolom, gambar jadi banner di atas */
+@media (max-width: 860px) {
+    .card {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
+
+    .panel-gambar {
+        order: -1;
+        min-height: 190px;
+    }
+
+    .pill-desa,
+    .pill-jarak,
+    .pill::before,
+    .pill::after {
+        display: none;
+    }
+
+    .pill-trail {
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+    }
+
+    .pill-trail::before {
+        display: none;
+    }
+
+    .panel-form {
+        padding: 26px 22px 24px;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 420px) {
+    body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 10px;
+        border-radius: 30px;
+    }
+
+    .panel-gambar {
+        border-radius: 22px;
+        min-height: 150px;
+    }
+
+    .judul {
+        margin-bottom: 22px;
+    }
+}
+
+/* tinggi layar pendek (HP landscape) */
+@media (max-height: 640px) and (min-width: 861px) {
+    .panel-gambar {
+        min-height: 440px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+
+/* #########################################################
+   BAGIAN B  —  HALAMAN LANDING  (index.html)
+   Isi: background kota Tokyo, bingkai kaca, navbar,
+        hero, daftar destinasi, kartu video, kartu destinasi,
+        footer, responsive
+   Layout mengacu ke sample_1, gaya kaca mengacu ke sample2
+   ######################################################### */
+
+/* =========================================================
+   B1. DASAR HALAMAN LANDING
+   (body diberi class="landing" supaya tidak bentrok dengan login)
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* jarak kiri-kanan konten: 5% layar, dibatasi 1400px di layar lebar */
+:root {
+    --sisi: max(clamp(20px, 5vw, 72px), calc((100vw - 1400px) / 2));
+}
+
+body.landing {
+    display: block;
+    padding: 0;
+    color: #fff;
+}
+
+/* semua bagian landing (hero, destinasi, footer) selebar layar,
+   biar nggak ikut ke-center seperti body halaman login */
+body.landing>.hero,
+body.landing>.lp-section,
+body.landing>.lp-footer {
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
+    margin: 0;
+}
+
+/* foto Tokyo di-blur sebagai latar, ada warna cadangan kalau foto belum ada */
+body.landing::before {
+    background:
+        linear-gradient(rgba(5, 15, 25, .45), rgba(5, 15, 25, .6)),
+        url("../asset/img/tokyo-hero.jpg") center / cover no-repeat,
+        linear-gradient(160deg, #1c4a5c, #0b1b26);
+    filter: blur(14px);
+}
+
+:where(body.landing a) {
+    color: inherit;
+    text-decoration: none;
+}
+
+body.landing a:focus-visible,
+body.landing button:focus-visible,
+body.landing input:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, .9);
+    outline-offset: 2px;
+}
+
+/* gaya kaca yang dipakai ulang di banyak komponen */
+.kaca {
+    background: rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, .38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 8px 24px rgba(0, 0, 0, .18);
+}
+
+/* =========================================================
+   B2. LAYOUT FULL PAGE
+   Landing tidak dibungkus kotak lagi. Hero memenuhi layar,
+   section lain mengikuti lebar halaman (jarak sisi = --sisi)
+   ========================================================= */
+
+/* =========================================================
+   B3. HERO (panel foto besar: navbar + judul + kolom kanan)
+   ========================================================= */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 28px var(--sisi) 44px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    background:
+        linear-gradient(90deg, rgba(5, 14, 22, .82) 0%, rgba(5, 14, 22, .3) 50%, rgba(5, 14, 22, .7) 100%),
+        linear-gradient(to bottom, rgba(5, 14, 22, .5) 0%, transparent 22%, transparent 68%, rgba(5, 14, 22, .9) 100%),
+        url("../asset/img/tokyo-hero.jpg") center / cover no-repeat,
+        linear-gradient(160deg, #1f5468, #0b1b26);
+}
+
+/* ---------- navbar ---------- */
+.lp-nav {
+    grid-column: 1 / -1;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.lp-logo {
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: lowercase;
+}
+
+.lp-menu {
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    font-size: .78rem;
+    font-weight: 500;
+}
+
+.lp-menu a {
+    opacity: .85;
+    padding: 6px 0;
+    transition: opacity .2s;
+}
+
+.lp-menu a:hover {
+    opacity: 1;
+}
+
+.lp-aksi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lp-auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lp-sapaan {
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.lp-auth-error {
+    color: #ffd2d2;
+    font-size: .7rem;
+}
+
+.lp-btn-keluar {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.lp-btn-keluar:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+/* kolom cari (tampilan saja) */
+.lp-cari {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: .78rem;
+}
+
+.lp-cari input {
+    width: 120px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font: 500 .78rem 'Poppins', sans-serif;
+    outline: none;
+}
+
+.lp-cari input::placeholder {
+    color: rgba(255, 255, 255, .7);
+}
+
+.lp-btn-masuk {
+    height: 38px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    background: #fff;
+    color: var(--teks);
+}
+
+/* tombol hamburger (hanya muncul di layar kecil) */
+.menu-toggle {
+    display: none;
+}
+
+.menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+}
+
+.menu-btn span,
+.menu-btn::before,
+.menu-btn::after {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+}
+
+/* ---------- kolom kiri hero ---------- */
+.hero-kiri {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 36px;
+    padding-top: 36px;
+}
+
+.hero-label {
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .5px;
+    opacity: .85;
+}
+
+.hero-judul {
+    font-family: 'Anton', 'Oswald', 'Poppins', sans-serif;
+    font-size: clamp(4.5rem, 13vw, 9.5rem);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: .01em;
+    text-shadow: 0 6px 30px rgba(0, 0, 0, .4);
+}
+
+.hero-jp {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: .6em;
+    opacity: .8;
+}
+
+.tentang h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.tentang p {
+    max-width: 46ch;
+    font-size: .82rem;
+    line-height: 1.75;
+    opacity: .88;
+}
+
+.tombol-baris {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-cta,
+.btn-ghost {
+    height: 46px;
+    padding: 0 28px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.btn-cta {
+    background: linear-gradient(180deg, var(--aksen) 0%, var(--aksen-gelap) 100%);
+    box-shadow: 0 8px 20px rgba(31, 85, 81, .45), inset 0 1px 0 rgba(255, 255, 255, .25);
+    transition: filter .15s, transform .15s;
+}
+
+.btn-cta:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.sosmed {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sosmed a {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.sosmed small {
+    margin-left: 8px;
+    font-size: .72rem;
+    opacity: .75;
+}
+
+/* ---------- kolom kanan hero ---------- */
+.hero-kanan {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 36px;
+}
+
+.hero-kanan h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.top-list {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+.top-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .2);
+}
+
+.top-list li:last-child {
+    border-bottom: none;
+}
+
+.top-list strong {
+    display: block;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.top-list small {
+    font-size: .7rem;
+    opacity: .72;
+}
+
+/* kartu video tur */
+.video-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .4);
+    background:
+        linear-gradient(rgba(5, 14, 22, .15), rgba(5, 14, 22, .35)),
+        url("../asset/img/tokyo-tur.jpg") center / cover no-repeat,
+        linear-gradient(160deg, #3b6f82, #12303d);
+}
+
+.play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--teks);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+/* =========================================================
+   B4. SECTION DESTINASI (tab + kartu, gaya sample2)
+   ========================================================= */
+.lp-section {
+    padding: 72px var(--sisi) 20px;
+}
+
+.lp-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.lp-section-head h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tabs a {
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .3);
+}
+
+.tabs a.aktif {
+    background: #fff;
+    color: var(--teks);
+    border-color: #fff;
+}
+
+.dest-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.dest-card {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    min-height: 280px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .35);
+}
+
+/* tiap kartu punya foto + warna cadangan sendiri */
+.dc-shibuya {
+    background:
+        linear-gradient(to top, rgba(5, 14, 22, .88) 8%, rgba(5, 14, 22, 0) 62%),
+        url("../asset/img/tokyo-shibuya.jpg") center / cover no-repeat,
+        linear-gradient(160deg, #b5446a, #2a2a5e);
+}
+
+.dc-asakusa {
+    background:
+        linear-gradient(to top, rgba(5, 14, 22, .88) 8%, rgba(5, 14, 22, 0) 62%),
+        url("../asset/img/tokyo-asakusa.jpg") center / cover no-repeat,
+        linear-gradient(160deg, #c2573a, #3a1f2b);
+}
+
+.dc-skytree {
+    background:
+        linear-gradient(to top, rgba(5, 14, 22, .88) 8%, rgba(5, 14, 22, 0) 62%),
+        url("../asset/img/tokyo-skytree.jpg") center / cover no-repeat,
+        linear-gradient(160deg, #2f7fa3, #14284a);
+}
+
+.dc-akiba {
+    background:
+        linear-gradient(to top, rgba(5, 14, 22, .88) 8%, rgba(5, 14, 22, 0) 62%),
+        url("../asset/img/tokyo-akihabara.jpg") center / cover no-repeat,
+        linear-gradient(160deg, #7a47b8, #1d1a45);
+}
+
+.chip {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 500;
+}
+
+.dest-isi {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dest-isi h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.dest-isi p {
+    font-size: .72rem;
+    line-height: 1.5;
+    opacity: .82;
+}
+
+.btn-bulat {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--teks);
+    transition: transform .2s;
+}
+
+.btn-bulat:hover {
+    transform: scale(1.08);
+}
+
+/* =========================================================
+   B5. FOOTER
+   ========================================================= */
+.lp-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 44px var(--sisi) 28px;
+    font-size: .75rem;
+    opacity: .85;
+}
+
+.lp-footer nav {
+    display: flex;
+    gap: 20px;
+}
+
+/* =========================================================
+   B6. RESPONSIVE LANDING
+   ========================================================= */
+@media (max-width: 1100px) {
+    .lp-cari {
+        display: none;
+    }
+
+    .lp-menu {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 980px) {
+    .dest-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* tablet: hero jadi satu kolom, menu jadi hamburger */
+@media (max-width: 860px) {
+    .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        padding-top: 20px;
+        padding-bottom: 36px;
+        background:
+            linear-gradient(to bottom, rgba(5, 14, 22, .55) 0%, rgba(5, 14, 22, .5) 40%, rgba(5, 14, 22, .92) 100%),
+            url("../asset/img/tokyo-hero.jpg") center / cover no-repeat,
+            linear-gradient(160deg, #1f5468, #0b1b26);
+    }
+
+    .hero-kiri,
+    .hero-kanan {
+        grid-column: 1;
+    }
+
+    .hero-kiri {
+        grid-row: 2;
+        padding-top: 56px;
+    }
+
+    .hero-kanan {
+        grid-row: 3;
+        padding-top: 40px;
+    }
+
+    .lp-logo {
+        margin-right: auto;
+    }
+
+    .lp-aksi {
+        order: 2;
+    }
+
+    .menu-btn {
+        order: 3;
+        display: grid;
+    }
+
+    /* menu jadi panel kaca yang turun dari navbar */
+    .lp-menu {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 10px 20px;
+        flex-direction: column;
+        gap: 0;
+        border-radius: 20px;
+        display: none;
+        background: rgba(8, 20, 30, .78);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .3);
+    }
+
+    .lp-menu a {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .12);
+        font-size: .9rem;
+    }
+
+    .lp-menu a:last-child {
+        border-bottom: none;
+    }
+
+    .menu-toggle:checked~.lp-menu {
+        display: flex;
+    }
+}
+
+/* HP */
+@media (max-width: 560px) {
+    .hero-kiri {
+        gap: 28px;
+        padding-top: 44px;
+    }
+
+    .tombol-baris a {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .lp-btn-masuk {
+        padding: 0 16px;
+    }
+
+    .lp-section {
+        padding-top: 52px;
+    }
+
+    .dest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dest-card {
+        aspect-ratio: 4 / 3;
+        min-height: 0;
+    }
+
+    .lp-footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
